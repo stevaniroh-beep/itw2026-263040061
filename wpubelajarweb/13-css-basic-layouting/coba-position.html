@@ -30,12 +30,6 @@
       color: #555;
     }
 
-    p {
-      margin-bottom: 20px;
-      font-size: 0.9rem;
-      font-style: italic;
-    }
-
     .box {
       width: 100px;
       height: 100px;
@@ -97,8 +91,13 @@
       left: 0;
     }
 
-    .container .tiga {
+    .container .dua {
       top: 100px;
+      left: 0;
+    }
+
+    .container .tiga {
+      top: 200px;
       left: 0;
     }
 
@@ -122,7 +121,6 @@
 
   <section class="static-demo">
     <h2>1. Position: Static (Normal Flow)</h2>
-    <p>Elemen mengikuti urutan normal dokumen; properti top, right, bottom, dan left tidak berlaku.</p>
     <div class="box satu">1</div>
     <div class="box dua">2</div>
     <div class="box tiga">3</div>
@@ -130,7 +128,6 @@
 
   <section class="relative-demo">
     <h2>2. Position: Relative</h2>
-    <p>Kotak 2 bergeser dari posisi awalnya, tetapi ruang asalnya tetap dipertahankan.</p>
     <div class="box satu">1</div>
     <div class="box dua">2</div>
     <div class="box tiga">3</div>
@@ -138,16 +135,15 @@
 
   <section class="absolute-body-demo">
     <h2>3. Position: Absolute (Relatif ke Body)</h2>
-    <p>Kotak 2 dihilangkan; kotak 1 dan 3 tersusun vertikal.</p>
     <div class="box satu">1</div>
     <div class="box tiga">3</div>
   </section>
 
   <section class="absolute-parent-demo">
     <h2>4. Position: Absolute (Relatif ke Parent)</h2>
-    <p>Kotak 1 dan 3 tersusun vertikal; lingkaran X diposisikan relatif terhadap container.</p>
     <div class="container">
       <div class="box satu">1</div>
+      <div class="box dua">2</div>
       <div class="box tiga">3</div>
       <div class="absolute-marker" aria-label="Penanda X">X</div>
     </div>
