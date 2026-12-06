@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Latihan CSS Grid 2 - WPU</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      padding: 50px;
+      background-color: #f1f5f9;
+      color: #334155;
+      font-family: 'Inter', Arial, sans-serif;
+      line-height: 1.6;
+    }
+
+    h1 {
+      margin-bottom: 10px;
+      color: #1e293b;
+    }
+
+    h2 {
+      margin-top: 80px;
+      margin-bottom: 20px;
+      border-left: 5px solid #7c3aed;
+      padding-left: 15px;
+      color: #5b21b6;
+    }
+
+    p {
+      max-width: 800px;
+      margin-bottom: 20px;
+    }
+
+    .item {
+      display: flex;
+      min-height: 80px;
+      justify-content: center;
+      align-items: center;
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      border-radius: 8px;
+      background-color: #3b82f6;
+      color: white;
+      font-size: 1.2rem;
+      font-weight: bold;
+      text-align: center;
+    }
+
+    .satu {
+      background-color: #bada55;
+      color: #333;
+    }
+
+    .dua {
+      background-color: #9b59b6;
+    }
+
+    .tiga {
+      background-color: #f1c40f;
+      color: #333;
+    }
+
+    .container {
+      display: grid;
+      margin-bottom: 20px;
+      padding: 15px;
+      border: 4px dashed #cbd5e1;
+      background-color: #fff;
+    }
+
+    .container1 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .container1 .satu {
+      grid-column: -4 / -2;
+    }
+
+    .container1 .dua {
+      grid-row: span 2;
+    }
+
+    .container2 {
+      grid-template-columns: [start] minmax(0, 1fr) [middle] minmax(0, 1fr) [end];
+      gap: 10px;
+    }
+
+    .container2 .satu {
+      grid-column: start / end;
+    }
+
+    .container3 {
+      grid-template-areas:
+        "header header header"
+        "sidebar content content"
+        "footer footer footer";
+      grid-template-columns: 150px minmax(0, 1fr) minmax(0, 1fr);
+      gap: 10px;
+    }
+
+    .container3 .header {
+      grid-area: header;
+      background-color: #bada55;
+      color: #333;
+    }
+
+    .container3 .sidebar {
+      grid-area: sidebar;
+      background-color: #9b59b6;
+    }
+
+    .container3 .content {
+      grid-area: content;
+      background-color: #f1c40f;
+      color: #333;
+    }
+
+    .container3 .footer {
+      grid-area: footer;
+      background-color: #333;
+      color: white;
+    }
+
+    .container4 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      height: 250px;
+      place-items: center;
+    }
+
+    .container4 .dua {
+      align-self: start;
+      justify-self: end;
+    }
+
+    .container5 {
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+    }
+
+    @media (max-width: 700px) {
+      body {
+        padding: 30px 20px;
+      }
+
+      h2 {
+        margin-top: 60px;
+      }
+
+      .container3 {
+        grid-template-areas:
+          "header header"
+          "sidebar content"
+          "footer footer";
+        grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+      }
+    }
+
+    @media (max-width: 400px) {
+      body {
+        padding: 24px 14px;
+      }
+
+      h1 {
+        font-size: 1.6rem;
+      }
+
+      .container3 {
+        grid-template-areas:
+          "header"
+          "sidebar"
+          "content"
+          "footer";
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+    <h1>Eksperimen CSS Grid Bagian 2: Positioning &amp; Magic</h1>
+    <p>
+      Gunakan <strong>Inspect Element (F12)</strong> dan aktifkan fitur
+      <strong>Grid Overlay</strong> untuk melihat nomor garis dan nama area.
+    </p>
+
+    <section aria-labelledby="heading-placing-items">
+      <h2 id="heading-placing-items">1. Placing Items</h2>
+      <div class="container container1">
+        <div class="item satu">1</div>
+        <div class="item dua">2</div>
+        <div class="item tiga">3</div>
+      </div>
+    </section>
+
+    <section aria-labelledby="heading-named-lines">
+      <h2 id="heading-named-lines">2. Grid Named Lines</h2>
+      <div class="container container2">
+        <div class="item satu">start / end (Full Width)</div>
+        <div class="item dua">start / middle (Kiri)</div>
+        <div class="item tiga">middle / end (Kanan)</div>
+      </div>
+    </section>
+
+    <section aria-labelledby="heading-template-areas">
+      <h2 id="heading-template-areas">3. Grid Template Areas</h2>
+      <div class="container container3">
+        <div class="item header">HEADER</div>
+        <div class="item sidebar">SIDEBAR</div>
+        <div class="item content">MAIN CONTENT</div>
+        <div class="item footer">FOOTER</div>
+      </div>
+    </section>
+
+    <section aria-labelledby="heading-place-items">
+      <h2 id="heading-place-items">4. Place Items (Perfect Centering)</h2>
+      <div class="container container4">
+        <div class="item satu">1</div>
+        <div class="item dua">2</div>
+        <div class="item tiga">3</div>
+      </div>
+    </section>
+
+    <section aria-labelledby="heading-responsive">
+      <h2 id="heading-responsive">5. Responsive: auto-fit &amp; minmax</h2>
+      <div class="container container5">
+        <div class="item satu">Card 1</div>
+        <div class="item dua">Card 2</div>
+        <div class="item tiga">Card 3</div>
+        <div class="item satu">Card 4</div>
+        <div class="item dua">Card 5</div>
+      </div>
+    </section>
+  </main>
+</body>
+
+</html>

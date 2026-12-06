@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Latihan CSS Grid 1 - WPU</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      padding: 50px;
+      background-color: #f1f5f9;
+      color: #334155;
+      font-family: 'Inter', Arial, sans-serif;
+      line-height: 1.6;
+    }
+
+    h1 {
+      margin-bottom: 10px;
+      color: #1e293b;
+    }
+
+    p {
+      max-width: 800px;
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      margin-top: 40px;
+      margin-bottom: 20px;
+      border-left: 5px solid #10b981;
+      padding-left: 15px;
+      color: #065f46;
+    }
+
+    .container {
+      margin-bottom: 20px;
+      padding: 15px;
+      border: 4px dashed #cbd5e1;
+      background-color: white;
+    }
+
+    .item {
+      display: flex;
+      min-height: 100px;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 10px;
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      border-radius: 8px;
+      background-color: #3b82f6;
+      color: white;
+      font-size: 1.2rem;
+      font-weight: bold;
+    }
+
+    .item:last-child {
+      margin-bottom: 0;
+    }
+
+    .satu {
+      background-color: #bada55;
+      color: #333;
+    }
+
+    .dua {
+      background-color: #9b59b6;
+    }
+
+    .tiga {
+      background-color: #f1c40f;
+      color: #333;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 30px 20px;
+      }
+
+      h1 {
+        font-size: 1.6rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+    <h1>Latihan CSS Grid 1: Sebelum Menggunakan Grid</h1>
+    <p>
+      Ini adalah tampilan awal sebelum properti CSS Grid diterapkan. Setiap item masih
+      tersusun mengikuti alur normal dokumen.
+    </p>
+
+    <section aria-labelledby="heading-before-grid">
+      <h2 id="heading-before-grid">Susunan Item Sebelum Grid</h2>
+      <div class="container">
+        <div class="item satu">Item 1</div>
+        <div class="item dua">Item 2</div>
+        <div class="item tiga">Item 3</div>
+        <div class="item satu">Item 4</div>
+        <div class="item dua">Item 5</div>
+        <div class="item tiga">Item 6</div>
+      </div>
+    </section>
+  </main>
+</body>
+
+</html>
